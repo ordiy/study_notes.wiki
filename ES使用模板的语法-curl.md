@@ -1,14 +1,14 @@
 # ES模板
-## 1.ES模板语法
+## 1. ES模板语法
+### 查询和删除
 ```
 //查询名为imeipkg 的索引
 $ curl -XGET http://localhost:9300//_template/imeipkg
 
 //删除模板 imeipkg
 $ curl -XDELETE http://localhost:9300/_template/imeipkg
-
 ```
-## 1.新建一个模板
+### 新建一个模板
 ```
 //新建一个imeipkg的模板
 $ curl -XPUT http://localhost:9300/_template/imeipkg -H 'Content-Type: application/json' -d'{
@@ -46,3 +46,38 @@ $ curl -XPUT http://localhost:9300/_template/imeipkg -H 'Content-Type: applicati
     
 	}'
 ```
+### 模板的修改
+```
+curl -XPUT localhost:9200/_template/template_1 -d '  
+{  
+    "template" : "*",  
+    "order" : 0,  
+    "settings" : {  
+        "number_of_shards" : 1  
+    },  
+    "mappings" : {  
+        "type1" : {  
+            "_source" : {"enabled" : false }  
+        }  
+    }  
+}  
+'  
+==================================================================  
+curl -XPUT localhost:9200/_template/template_2 -d '  
+{  
+    "template" : "te*",  
+    "order" : 1,  
+    "settings" : {  
+        "number_of_shards" : 1  
+    },  
+    "mappings" : {  
+        "type1" : {  
+            "_source" : {"enabled" : true }  
+        }  
+    }  
+}  
+'  
+```
+使用该方法可以将template_2余template_1模板合并
+
+[ES索引模板使用](http://blog.csdn.net/changong28/article/details/38423339)
